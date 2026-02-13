@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gửi Cậu ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- CẤU HÌNH CHUNG --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: linear-gradient(135deg, #ffc3a0 0%, #ffafbd 100%);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Nunito', sans-serif;
+            position: relative;
+        }
+
+        /* --- HIỆU ỨNG RƠI --- */
+        .falling-item {
+            position: absolute;
+            top: -50px;
+            font-size: 24px;
+            animation: fall linear forwards;
+            z-index: 1;
+            opacity: 0.8;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(105vh) rotate(360deg); }
+        }
+
+        /* --- GẤU DUDU BUBU (NỀN) --- */
+        .bg-character {
+            position: absolute;
+            bottom: 5%;
+            width: 140px; /* Kích thước gấu */
+            height: auto;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .char-left {
+            left: 2%;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .char-right {
+            right: 2%;
+            animation: float 5s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* --- PHẦN CHÍNH --- */
+        .container {
+            position: relative;
+            z-index: 10;
+            perspective: 1000px;
+        }
+
+        /* Nút mở thư */
+        .envelope-cover {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 20, 147, 0.4);
+            text-align: center;
+            border: 3px solid #ffb6c1;
+            transition: opacity 0.5s ease;
+        }
+        
+        .btn-open {
+            background: #ff1493;
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Dancing Script', cursive;
+            box-shadow: 0 5px 15px rgba(255, 20, 147, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-open:hover {
+            transform: scale(1.1);
+            background: #ff007f;
+        }
+
+        /* Nội dung thư */
+        .letter-content {
+            display: none;
+            background: #fff0f5;
+            width: 400px; /* Rộng hơn chút để chứa ảnh đẹp */
+            max-width: 90vw;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            position: relative;
+            text-align: center;
+            border: 3px dashed #ff69b4;
+            max-height: 85vh;
+            overflow-y: auto;
+            
+            /* Animation hiện ra */
+            opacity: 0;
+            transform: scale(0.5);
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+
+        .letter-content.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .letter-content h2 {
+            color: #c71585;
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .letter-content p {
+            color: #555;
+            line-height: 1.5;
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+
+        /* --- STYLE ẢNH ĐƯỢC CHỈNH SỬA --- */
+        .photo-gallery {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px; /* Khoảng cách giữa 2 ảnh */
+            margin: 20px 0;
+        }
+
+        .photo-item {
+            width: 140px;  /* Chiều rộng cố định */
+            height: 140px; /* Chiều cao cố định (vuông) */
+            object-fit: cover; /* Cắt ảnh vừa khung mà không méo */
+            border: 5px solid #fff; /* Viền trắng giống ảnh in */
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15); /* Đổ bóng */
+            border-radius: 5px;
+            transition: transform 0.3s ease, z-index 0s;
+            cursor: pointer;
+        }
+
+        /* Ảnh nghiêng sang trái */
+        .photo-left {
+            transform: rotate(-6deg);
+        }
+
+        /* Ảnh nghiêng sang phải */
+        .photo-right {
+            transform: rotate(6deg);
+        }
+
+        /* Hiệu ứng khi di chuột vào ảnh */
+        .photo-item:hover {
+            transform: scale(1.15) rotate(0deg); /* Phóng to và thẳng lại */
+            z-index: 100; /* Nổi lên trên cùng */
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* -------------------------------- */
+
+        .signature {
+            font-weight: bold;
+            color: #d2691e;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.6rem;
+            margin-top: 15px;
+        }
+
+        /* Ẩn thanh cuộn xấu xí */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-thumb { background: #ffb6c1; border-radius: 10px; }
+
+    </style>
+</head>
+<body>
+
+    <img src="https://i.pinimg.com/736x/68/6e/34/686e34d056a4aa58b947ac15ca64833c.jpg" class="bg-character char-left" alt="Bear Left">
+    <img src="https://i.pinimg.com/1200x/5d/1a/6e/5d1a6e1546593c4d360fdc7fe16deb4e.jpg" class="bg-character char-right" alt="Bear Right">
+
+    <div class="container">
+        
+        <div class="envelope-cover" id="cover">
+            <h1 style="color: #d63384; font-family: 'Dancing Script'; font-size: 2.5rem;">Thư gửi Bubu nhân ngày 14-2 ạaa...</h1>
+            <div style="font-size: 60px; margin: 15px 0;">💌</div>
+            <button class="btn-open" onclick="openLetter()">Thư nì </button>
+        </div>
+
+        <div class="letter-content" id="letter">
+            <h2>Happy Valentine's! ❤️</h2>
+            <p>
+                Nayy làaa valentine nìii huhu ; mụt nămm xa nhauuu cảm ơn BUBU nhìuuu nhóoo vì đã luôn ở bên tớ , chăm tớ , iuuu và chiaa sẻ cùmm mìnn . Thời giann quaaa mìnn saii nhìuu quớ làmm bubu bùnn nhìuuu ạaaa nhưnggg mìnn thật sự rấttt iuu béee ạaaa ; mìnnn monggg làaa thế giớiii luônn gửiii đếnnn béee iuu nhữnggg điềuuu đẹpppp nhấttt và mìnhhh hứa cũnggg sẽ cố gắngg thật tốt để lạiii đc bênn chămm sóc và làmm bubu hạnhhh phúc ọoo!
+            </p>
+
+            <div class="photo-gallery">
+                <img src="z7532604033069_9c912f937abac31fbc53e32fdbc4c38d.jpg" alt="Kỷ niệm 1" class="photo-item photo-left">
+                
+                <img src="z7532604033071_6fcce00d714c36e5110e78bc537b3f1b.jpg" alt="Kỷ niệm 2" class="photo-item photo-right">
+            </div>
+            <p>
+                Mong rằng chúng mình sẽ có thêm thật nhiều kỷ niệm đẹp vàaa bên nhauu nữa ạaa.
+            </p>
+            <div class="signature">Yêu bubu nhiều 🍫</div>
+        </div>
+
+    </div>
+
+    <script>
+        // Hiệu ứng mưa rơi
+        function createFallingElements() {
+            const container = document.body;
+            const symbols = ['❤️', '💖', '💕', '🍫', '🍬', '🍩', '💌'];
+            const element = document.createElement('div');
+            element.classList.add('falling-item');
+            element.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+            element.style.left = Math.random() * 100 + 'vw';
+            element.style.fontSize = (Math.random() * 15 + 15) + 'px';
+            const duration = Math.random() * 3 + 3;
+            element.style.animationDuration = duration + 's';
+            container.appendChild(element);
+            setTimeout(() => { element.remove(); }, duration * 1000);
+        }
+        setInterval(createFallingElements, 350);
+
+        // Mở thư
+        function openLetter() {
+            document.getElementById('cover').style.display = 'none';
+            const letter = document.getElementById('letter');
+            letter.style.display = 'block';
+            setTimeout(() => { letter.classList.add('show'); }, 50);
+        }
+    </script>
+</body>
+</html>
